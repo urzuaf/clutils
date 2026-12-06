@@ -1,0 +1,269 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Indice maestro de trazabilidad entre la fuente unica de verdad (data/) y todas las implementaciones del monorepo (Go, TypeScript, C#).",
+  "rules": [
+    "La fuente de verdad absoluta es data/: todo valor definido aqui es ley y debe replicarse con exactitud en cada implementacion.",
+    "Cada vez que se modifique uno de los archivos listados en consumers, se debe comprobar que sus constantes coincidan con data/.",
+    "Cada vez que cambie un archivo en data/, se deben actualizar todos los archivos listados en consumers que lo referencian."
+  ],
+  "entries": [
+    {
+      "id": "rut.ranges",
+      "domain": "rut",
+      "source": "data/rut/ranges.json",
+      "description": "Rangos numericos por defecto para generacion de RUT (persona, empresa, general).",
+      "consumers": {
+        "go": [
+          {
+            "path": "packages/go/rut/ranges.go",
+            "uses": ["ranges.person", "ranges.business", "ranges.general"]
+          }
+        ],
+        "ts": [
+          {
+            "path": "packages/ts/src/rut/ranges.ts",
+            "uses": ["ranges.person", "ranges.business", "ranges.general"]
+          }
+        ],
+        "csharp": [
+          {
+            "path": "packages/csharp/src/Clutils/Rut/RutTypes.cs",
+            "uses": ["ranges.person", "ranges.business", "ranges.general"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rut.validation",
+      "domain": "rut",
+      "source": "data/rut/validation.json",
+      "description": "Longitudes permitidas y codigos numericos de error para validateDetailed.",
+      "consumers": {
+        "go": [
+          {
+            "path": "packages/go/rut/validation.go",
+            "uses": ["length", "error_codes"]
+          }
+        ],
+        "ts": [
+          {
+            "path": "packages/ts/src/rut/validation.ts",
+            "uses": ["length", "error_codes"]
+          }
+        ],
+        "csharp": [
+          {
+            "path": "packages/csharp/src/Clutils/Rut/RutTypes.cs",
+            "uses": ["error_codes"]
+          },
+          {
+            "path": "packages/csharp/src/Clutils/Rut/Rut.cs",
+            "uses": ["length", "error_codes"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "money.constants",
+      "domain": "money",
+      "source": "data/money/constants.json",
+      "description": "Tasa legal de IVA (19%) y convenciones de formateo CLP, UF y UTM.",
+      "consumers": {
+        "go": [
+          {
+            "path": "packages/go/money/iva.go",
+            "uses": ["iva"]
+          },
+          {
+            "path": "packages/go/money/clp.go",
+            "uses": ["clp"]
+          },
+          {
+            "path": "packages/go/money/uf.go",
+            "uses": ["uf"]
+          },
+          {
+            "path": "packages/go/money/utm.go",
+            "uses": ["utm"]
+          }
+        ],
+        "ts": [
+          {
+            "path": "packages/ts/src/money/iva.ts",
+            "uses": ["iva"]
+          },
+          {
+            "path": "packages/ts/src/money/clp.ts",
+            "uses": ["clp"]
+          },
+          {
+            "path": "packages/ts/src/money/uf.ts",
+            "uses": ["uf"]
+          },
+          {
+            "path": "packages/ts/src/money/utm.ts",
+            "uses": ["utm"]
+          }
+        ],
+        "csharp": [
+          {
+            "path": "packages/csharp/src/Clutils/Money/Money.cs",
+            "uses": ["iva"]
+          },
+          {
+            "path": "packages/csharp/src/Clutils/Money/Iva.cs",
+            "uses": ["iva"]
+          },
+          {
+            "path": "packages/csharp/src/Clutils/Money/Clp.cs",
+            "uses": ["clp"]
+          },
+          {
+            "path": "packages/csharp/src/Clutils/Money/Uf.cs",
+            "uses": ["uf"]
+          },
+          {
+            "path": "packages/csharp/src/Clutils/Money/Utm.cs",
+            "uses": ["utm"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date.chile",
+      "domain": "date",
+      "source": "data/date/chile.json",
+      "description": "Husos horarios oficiales (IANA/Windows), meses y dias de la semana en espanol.",
+      "consumers": {
+        "go": [
+          {
+            "path": "packages/go/date/timezones.go",
+            "uses": ["timezones"]
+          },
+          {
+            "path": "packages/go/date/formatting.go",
+            "uses": ["months_es", "weekdays_es", "format_styles"]
+          }
+        ],
+        "ts": [
+          {
+            "path": "packages/ts/src/date/timezones.ts",
+            "uses": ["timezones"]
+          },
+          {
+            "path": "packages/ts/src/date/formatting.ts",
+            "uses": ["months_es", "weekdays_es", "format_styles"]
+          }
+        ],
+        "csharp": [
+          {
+            "path": "packages/csharp/src/Clutils/Date/Date.cs",
+            "uses": ["timezones"]
+          },
+          {
+            "path": "packages/csharp/src/Clutils/Date/DateTypes.cs",
+            "uses": ["format_styles"]
+          },
+          {
+            "path": "packages/csharp/src/Clutils/Date/Timezones.cs",
+            "uses": ["timezones"]
+          },
+          {
+            "path": "packages/csharp/src/Clutils/Date/Formatting.cs",
+            "uses": ["months_es", "weekdays_es", "format_styles"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "telecom.subtel",
+      "domain": "telecom",
+      "source": "data/telecom/subtel.json",
+      "description": "Plan de numeracion SUBTEL: prefijos, 23 codigos de area regionales y 19 numeros de emergencia.",
+      "consumers": {
+        "go": [
+          {
+            "path": "packages/go/telecom/phone.go",
+            "uses": ["country_code", "national_digits", "prefixes", "phone_types", "format_styles", "regional_area_codes", "emergency_numbers"]
+          }
+        ],
+        "ts": [
+          {
+            "path": "packages/ts/src/telecom/phone.ts",
+            "uses": ["country_code", "national_digits", "prefixes", "phone_types", "format_styles", "regional_area_codes", "emergency_numbers"]
+          }
+        ],
+        "csharp": [
+          {
+            "path": "packages/csharp/src/Clutils/Telecom/TelecomTypes.cs",
+            "uses": ["phone_types", "format_styles"]
+          },
+          {
+            "path": "packages/csharp/src/Clutils/Telecom/Telecom.cs",
+            "uses": ["country_code", "national_digits", "prefixes", "regional_area_codes", "emergency_numbers"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo.dpa",
+      "domain": "geo",
+      "source": "data/geo/dpa.json",
+      "description": "Catalogo maestro oficial DPA de Chile: 16 regiones, 56 provincias y 346 comunas con codigo CUT.",
+      "consumers": {
+        "go": [
+          {
+            "path": "packages/go/geo/region.go",
+            "uses": ["regiones"]
+          },
+          {
+            "path": "packages/go/geo/provincia.go",
+            "uses": ["provincias"]
+          },
+          {
+            "path": "packages/go/geo/comuna.go",
+            "uses": ["comunas"]
+          }
+        ],
+        "ts": [
+          {
+            "path": "packages/ts/src/geo/data.ts",
+            "uses": ["regiones", "provincias", "comunas"]
+          }
+        ],
+        "csharp": [
+          {
+            "path": "packages/csharp/src/Clutils/Geo/GeoData.cs",
+            "uses": ["regiones", "provincias", "comunas"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo.roman_numerals",
+      "domain": "geo",
+      "source": "data/geo/roman_numerals.json",
+      "description": "Mapeo de codigo INE de region a numero romano historico (I..XVI, RM) para busqueda tolerante.",
+      "consumers": {
+        "go": [
+          {
+            "path": "packages/go/geo/region.go",
+            "uses": ["region_code_to_roman"]
+          }
+        ],
+        "ts": [
+          {
+            "path": "packages/ts/src/geo/dpa.ts",
+            "uses": ["region_code_to_roman"]
+          }
+        ],
+        "csharp": [
+          {
+            "path": "packages/csharp/src/Clutils/Geo/Geo.cs",
+            "uses": ["region_code_to_roman"]
+          }
+        ]
+      }
+    }
+  ]
+}

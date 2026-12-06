@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Husos horarios oficiales de Chile (IANA y Windows) y nombres canonicos de calendario en espanol",
+  "timezones": {
+    "santiago": {
+      "iana": "America/Santiago",
+      "windows": "Pacific SA Standard Time",
+      "fallback_utc_offset_hours": -4,
+      "description": "Chile Continental"
+    },
+    "punta_arenas": {
+      "iana": "America/Punta_Arenas",
+      "windows": "Magallanes Standard Time",
+      "fallback_utc_offset_hours": -3,
+      "description": "Region de Magallanes y de la Antartica Chilena (UTC-3 permanente)"
+    },
+    "easter": {
+      "iana": "Pacific/Easter",
+      "windows": "Easter Island Standard Time",
+      "fallback_utc_offset_hours": -6,
+      "description": "Chile Insular Occidental / Rapa Nui"
+    }
+  },
+  "months_es": [
+    "enero",
+    "febrero",
+    "marzo",
+    "abril",
+    "mayo",
+    "junio",
+    "julio",
+    "agosto",
+    "septiembre",
+    "octubre",
+    "noviembre",
+    "diciembre"
+  ],
+  "weekdays_es": [
+    "Domingo",
+    "Lunes",
+    "Martes",
+    "Miércoles",
+    "Jueves",
+    "Viernes",
+    "Sábado"
+  ],
+  "format_styles": ["numeric", "numeric_hyphen", "formal", "full"]
+}

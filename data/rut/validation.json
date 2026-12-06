@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Constantes canonicas de validacion y codigos de error para RUT/RUN chileno",
+  "length": {
+    "min_clean_length": 2,
+    "max_clean_length": 10,
+    "min_body_digits": 1,
+    "max_body_digits": 9
+  },
+  "error_codes": [
+    {
+      "code": 0,
+      "name": "None",
+      "description": "Sin error (RUT valido)"
+    },
+    {
+      "code": 1,
+      "name": "Empty",
+      "description": "Cadena vacia o solo espacios en blanco"
+    },
+    {
+      "code": 2,
+      "name": "MalformedFormat",
+      "description": "Puntos o guiones mal ubicados, repetidos o en exceso"
+    },
+    {
+      "code": 3,
+      "name": "InvalidLength",
+      "description": "Longitud fuera del rango permitido (2 a 10 caracteres limpios)"
+    },
+    {
+      "code": 4,
+      "name": "InvalidCharacters",
+      "description": "El cuerpo contiene letras o caracteres no numericos"
+    },
+    {
+      "code": 5,
+      "name": "InvalidDv",
+      "description": "El digito verificador no coincide segun el algoritmo de Modulo 11"
+    }
+  ]
+}

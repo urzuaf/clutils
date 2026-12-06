@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Constantes monetarias e impositivas canonicas de Chile (CLP, UF, UTM, IVA SII)",
+  "iva": {
+    "default_rate": 0.19,
+    "rounding": "round_half_away_from_zero",
+    "invariant": "neto + iva === bruto"
+  },
+  "clp": {
+    "default_symbol": "$",
+    "thousands_separator": ".",
+    "default_space": false,
+    "default_negative_format": "-sign",
+    "supported_negative_formats": ["-sign", "parentheses"]
+  },
+  "uf": {
+    "default_symbol": "UF",
+    "default_decimals": 2,
+    "thousands_separator": ".",
+    "decimal_separator": ","
+  },
+  "utm": {
+    "default_symbol": "UTM",
+    "decimals": 0,
+    "thousands_separator": "."
+  }
+}

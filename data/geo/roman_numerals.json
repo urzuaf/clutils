@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Mapeo canonico de codigo oficial INE de region (2 digitos) a su numero romano historico o abreviatura",
+  "region_code_to_roman": {
+    "01": "I",
+    "02": "II",
+    "03": "III",
+    "04": "IV",
+    "05": "V",
+    "06": "VI",
+    "07": "VII",
+    "08": "VIII",
+    "09": "IX",
+    "10": "X",
+    "11": "XI",
+    "12": "XII",
+    "13": "RM",
+    "14": "XIV",
+    "15": "XV",
+    "16": "XVI"
+  }
+}
