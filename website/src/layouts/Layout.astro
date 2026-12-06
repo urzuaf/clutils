@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'clutils — Utilidades chilenas canónicas para TS, Go y C#',
+  description = 'Librería atómica, sin dependencias y 100% offline para RUT, dinero CLP/IVA, fechas, teléfonos SUBTEL y geografía de Chile. Paridad exacta entre TypeScript, Go y C#.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/clutils/favicon.svg" />
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('clutils-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = stored ? stored === 'dark' : prefersDark;
+        document.documentElement.classList.toggle('dark', isDark);
+      })();
+    </script>
+  </head>
+  <body
+    class="min-h-screen bg-[#F7F7F5] text-[#111111] antialiased transition-colors duration-150 dark:bg-[#0B0B0C] dark:text-[#F3F3F1]"
+  >
+    <slot />
+  </body>
+</html>

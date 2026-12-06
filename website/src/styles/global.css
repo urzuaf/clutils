@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: #c81e2e;
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .brutal-box {
+    @apply border-[1.5px] border-[#27272A]/75 bg-white shadow-[3px_3px_0_0_rgba(17,17,17,0.8)] dark:border-[#38383F] dark:bg-[#141416] dark:shadow-[3px_3px_0_0_#26262C];
+  }
+
+  .brutal-btn {
+    @apply cursor-pointer border-[1.5px] border-[#27272A]/85 transition-all duration-100 hover:translate-x-[1.5px] hover:translate-y-[1.5px] active:translate-x-[2.5px] active:translate-y-[2.5px] dark:border-[#52525B];
+  }
+
+  .brutal-input {
+    @apply w-full border border-[#C8C8CE] bg-[#F7F7F5] px-3 py-2 text-sm text-[#111111] placeholder:text-neutral-500 focus:border-[#C81E2E] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#C81E2E] dark:border-[#2E2E35] dark:bg-[#0B0B0C] dark:text-[#F3F3F1] dark:placeholder:text-neutral-500 dark:focus:border-[#E5484D] dark:focus:bg-[#141416] dark:focus:ring-[#E5484D];
+  }
+}

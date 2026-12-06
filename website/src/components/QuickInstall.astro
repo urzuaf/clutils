@@ -1,0 +1,140 @@
+---
+const commands = {
+  ts: {
+    label: 'TypeScript',
+    cmd: 'npm install @urzuaf/clutils',
+    note: 'ESM + CJS · Tipos estrictos incluidos · 0 dependencias',
+  },
+  go: {
+    label: 'Go',
+    cmd: 'go get github.com/urzuaf/clutils/packages/go@v1.0.1',
+    note: 'Go 1.22+ · 100% stdlib · Sin dependencias externas',
+  },
+  cs: {
+    label: 'C# (.NET)',
+    cmd: 'dotnet add package Clutils',
+    note: 'netstandard2.0 · Compatible con .NET Core, .NET 6–10+ y Framework 4.6.1+',
+  },
+};
+---
+
+<div id="quick-install" class="brutal-box flex flex-col gap-3 p-4 sm:p-5">
+  <div class="flex items-center justify-between gap-2">
+    <span class="font-mono text-[11px] font-bold tracking-wider text-neutral-500 uppercase dark:text-neutral-400">
+      Instalación rápida
+    </span>
+    <span class="border border-[#D4D4D8] bg-[#F7F7F5] px-1.5 py-0.5 font-mono text-[10px] font-bold text-neutral-600 dark:border-[#2E2E35] dark:bg-[#0B0B0C] dark:text-neutral-400">
+      OFFLINE · 0 DEPS
+    </span>
+  </div>
+
+  <div class="flex flex-wrap gap-2" role="tablist" aria-label="Seleccionar lenguaje">
+    {
+      Object.entries(commands).map(([key, item], index) => (
+        <button
+          type="button"
+          role="tab"
+          data-lang={key}
+          data-cmd={item.cmd}
+          data-note={item.note}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          class={[
+            'qi-tab cursor-pointer border-[1.5px] px-3 py-1 font-mono text-xs font-bold transition-colors',
+            index === 0
+              ? 'border-[#C81E2E] bg-[#C81E2E] text-white dark:border-[#E5484D] dark:bg-[#E5484D] dark:text-[#0B0B0C]'
+              : 'border-[#C8C8CE] bg-[#F7F7F5] text-[#111111] hover:border-[#27272A] hover:bg-neutral-200/70 dark:border-[#2E2E35] dark:bg-[#0B0B0C] dark:text-[#F3F3F1] dark:hover:border-[#52525B] dark:hover:bg-[#1C1C20]',
+          ].join(' ')}
+        >
+          {item.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="flex items-center justify-between gap-2 border border-[#27272A] bg-[#111111] p-3 font-mono text-xs text-[#F3F3F1] sm:text-sm dark:border-[#2E2E35] dark:bg-[#080809]">
+    <code class="overflow-x-auto whitespace-nowrap">
+      <span class="mr-2 select-none font-bold text-[#60A5FA]">$</span><span id="qi-cmd">{commands.ts.cmd}</span>
+    </code>
+    <button
+      id="qi-copy"
+      type="button"
+      class="shrink-0 cursor-pointer border border-neutral-700 bg-neutral-800/90 px-2.5 py-1 font-mono text-[11px] font-bold text-[#F3F3F1] transition-colors hover:border-[#E5484D] hover:text-white"
+    >
+      Copiar
+    </button>
+  </div>
+
+  <p id="qi-note" class="font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
+    {commands.ts.note}
+  </p>
+</div>
+
+<script is:inline>
+  (function () {
+    const root = document.getElementById('quick-install');
+    if (!root) return;
+
+    const tabs = Array.from(root.querySelectorAll('.qi-tab'));
+    const cmdEl = document.getElementById('qi-cmd');
+    const noteEl = document.getElementById('qi-note');
+    const copyBtn = document.getElementById('qi-copy');
+
+    const activeClasses = [
+      'border-[#C81E2E]',
+      'bg-[#C81E2E]',
+      'text-white',
+      'dark:border-[#E5484D]',
+      'dark:bg-[#E5484D]',
+      'dark:text-[#0B0B0C]',
+    ];
+    const inactiveClasses = [
+      'border-[#C8C8CE]',
+      'bg-[#F7F7F5]',
+      'text-[#111111]',
+      'hover:border-[#27272A]',
+      'hover:bg-neutral-200/70',
+      'dark:border-[#2E2E35]',
+      'dark:bg-[#0B0B0C]',
+      'dark:text-[#F3F3F1]',
+      'dark:hover:border-[#52525B]',
+      'dark:hover:bg-[#1C1C20]',
+    ];
+
+    let copyTimer;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) {
+          const isSelected = t === tab;
+          t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            t.classList.remove(...inactiveClasses);
+            t.classList.add(...activeClasses);
+          } else {
+            t.classList.remove(...activeClasses);
+            t.classList.add(...inactiveClasses);
+          }
+        });
+
+        if (cmdEl) cmdEl.textContent = tab.dataset.cmd || '';
+        if (noteEl) noteEl.textContent = tab.dataset.note || '';
+        if (copyBtn) copyBtn.textContent = 'Copiar';
+      });
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(cmdEl ? cmdEl.textContent || '' : '');
+          copyBtn.textContent = 'Copiado ✓';
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(function () {
+            copyBtn.textContent = 'Copiar';
+          }, 1500);
+        } catch {
+          copyBtn.textContent = 'Error';
+        }
+      });
+    }
+  })();
+</script>

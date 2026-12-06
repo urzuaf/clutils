@@ -1,0 +1,259 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import QuickInstall from '../components/QuickInstall.astro';
+import Playground from '../components/Playground.svelte';
+
+const principios = [
+  {
+    num: '01',
+    title: '0 dependencias, 100% offline',
+    body: 'Si importas clutils, solo se importa clutils. Ninguna función hace llamadas de red ni depende de servicios externos.',
+  },
+  {
+    num: '02',
+    title: 'Paridad por contrato',
+    body: 'TypeScript, Go y C# se validan contra exactamente los mismos JSON de prueba. Mismo input, mismo resultado siempre.',
+  },
+  {
+    num: '03',
+    title: 'Atómico y aburrido (en el buen sentido)',
+    body: 'Sin magia ni sobre-ingeniería: funciones pequeñas, testeables y estables que no cambian de lógica cada semana.',
+  },
+  {
+    num: '04',
+    title: 'Gratis y honesto',
+    body: 'Nació por aburrimiento de reimplementar el RUT en cada repo. Gratis para siempre, abierto a reportes de bugs y sin nichos raros.',
+  },
+];
+
+const paquetes = [
+  {
+    lang: 'TypeScript / JS',
+    pkg: '@urzuaf/clutils',
+    desc: 'ESM y CJS con tipos estrictos. Ideal para frontend, Node, Deno o Bun.',
+    href: 'https://www.npmjs.com/package/@urzuaf/clutils',
+    cta: 'Ver en npm',
+  },
+  {
+    lang: 'Go',
+    pkg: 'github.com/urzuaf/clutils/packages/go',
+    desc: 'Requiere Go 1.22+, 100% stdlib. Paquetes idiomáticos listos para importar por separado.',
+    href: 'https://pkg.go.dev/github.com/urzuaf/clutils/packages/go',
+    cta: 'Ver en pkg.go.dev',
+  },
+  {
+    lang: 'C# / .NET',
+    pkg: 'Clutils',
+    desc: 'Compilado en netstandard2.0: funciona en .NET moderno, .NET Core y Framework.',
+    href: 'https://www.nuget.org/packages/Clutils',
+    cta: 'Ver en NuGet',
+  },
+];
+---
+
+<Layout>
+  <!-- 1. HEADER -->
+  <header class="sticky top-0 z-40 border-b border-[#D4D4D8] bg-[#F7F7F5]/95 backdrop-blur dark:border-[#24242A] dark:bg-[#0B0B0C]/95">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <a href="/clutils/" class="flex items-center gap-2.5">
+        <Logo class="h-7 w-7 shrink-0" />
+        <span class="font-mono text-base font-black tracking-tight">clutils</span>
+      </a>
+
+      <nav class="hidden items-center gap-6 font-mono text-xs font-bold uppercase sm:flex">
+        <a href="#demo" class="hover:text-[#C81E2E] dark:hover:text-[#E5484D]">Demo</a>
+        <a href="#filosofia" class="hover:text-[#C81E2E] dark:hover:text-[#E5484D]">Filosofía</a>
+        <a href="#ecosistema" class="hover:text-[#C81E2E] dark:hover:text-[#E5484D]">Paquetes</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <ThemeToggle />
+        <a
+          href="https://github.com/urzuaf/clutils"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="brutal-btn bg-[#111111] px-3 py-1.5 font-mono text-xs font-bold text-[#F7F7F5] shadow-[2px_2px_0_0_#C81E2E] hover:shadow-none dark:bg-[#F3F3F1] dark:text-[#0B0B0C] dark:shadow-[2px_2px_0_0_#E5484D]"
+        >
+          GitHub &nearr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-8 sm:gap-16 sm:px-6 sm:py-14">
+    <!-- 2. HERO + QUICK INSTALL -->
+    <section class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+      <div class="flex flex-col gap-5 lg:col-span-7">
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold">
+          <span class="border border-[#C81E2E]/60 bg-white px-2.5 py-0.5 text-[#C81E2E] dark:border-[#E5484D]/60 dark:bg-[#141416] dark:text-[#F87171]">
+            v1.0
+          </span>
+          <span class="text-neutral-600 dark:text-neutral-400">
+            TypeScript · Go · C# (.NET)
+          </span>
+        </div>
+
+        <h1 class="text-4xl leading-[1.05] font-black tracking-tight sm:text-5xl lg:text-6xl">
+          Utilidades chilenas que
+          <span class="underline decoration-[#C81E2E] decoration-4 underline-offset-4 dark:decoration-[#E5484D]">
+            funcionan
+          </span><span class="text-[#1D4ED8] dark:text-[#60A5FA]">.</span>
+        </h1>
+
+        <p class="max-w-xl text-base leading-relaxed text-neutral-700 sm:text-lg dark:text-neutral-300">
+          RUT, dinero, fechas, teléfonos y las comunas de Chile.
+          Sin dependencias, 100% offline y con paridad exacta entre lenguajes.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a
+            href="#demo"
+            class="brutal-btn border-[#C81E2E] bg-[#C81E2E] px-5 py-2.5 font-mono text-xs font-black tracking-wide text-white uppercase shadow-[3px_3px_0_0_rgba(17,17,17,0.85)] hover:shadow-[1.5px_1.5px_0_0_rgba(17,17,17,0.85)] dark:border-[#E5484D] dark:bg-[#E5484D] dark:text-[#0B0B0C] dark:shadow-[3px_3px_0_0_#38383F] dark:hover:shadow-[1.5px_1.5px_0_0_#38383F]"
+          >
+            Probar en vivo &darr;
+          </a>
+          <a
+            href="#ecosistema"
+            class="brutal-btn bg-white px-5 py-2.5 font-mono text-xs font-black tracking-wide text-[#111111] uppercase shadow-[3px_3px_0_0_rgba(17,17,17,0.75)] hover:shadow-[1.5px_1.5px_0_0_rgba(17,17,17,0.75)] dark:bg-[#141416] dark:text-[#F3F3F1] dark:shadow-[3px_3px_0_0_#26262C] dark:hover:shadow-[1.5px_1.5px_0_0_#26262C]"
+          >
+            Ver paquetes
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <QuickInstall />
+      </div>
+    </section>
+
+    <!-- 3. DEMO INTERACTIVO -->
+    <section id="demo" class="scroll-mt-20">
+      <Playground client:load />
+    </section>
+
+    <!-- 4. FILOSOFÍA -->
+    <section id="filosofia" class="scroll-mt-20">
+      <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="font-mono text-xs font-bold tracking-wider text-[#C81E2E] uppercase dark:text-[#F87171]">
+            02 / Filosofía
+          </span>
+          <h2 class="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
+            Hecho para ahorrarte una tarde
+          </h2>
+        </div>
+        <a
+          href="https://github.com/urzuaf/clutils/blob/main/filosofia.txt"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-fit font-mono text-xs font-bold underline decoration-[#1D4ED8] decoration-2 underline-offset-4 hover:text-[#C81E2E] dark:decoration-[#60A5FA] dark:hover:text-[#F87171]"
+        >
+          Leer filosofia.txt completo &nearr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          principios.map((item) => (
+            <article class="brutal-box flex flex-col gap-3 p-5">
+              <span class="w-fit border border-[#D4D4D8] bg-[#F7F7F5] px-2 py-0.5 font-mono text-xs font-black text-[#C81E2E] dark:border-[#2E2E35] dark:bg-[#0B0B0C] dark:text-[#F87171]">
+                {item.num}
+              </span>
+              <h3 class="text-base font-extrabold leading-snug">{item.title}</h3>
+              <p class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                {item.body}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 5. ECOSISTEMA / DOCS NATIVAS -->
+    <section id="ecosistema" class="scroll-mt-20">
+      <div class="mb-6">
+        <span class="font-mono text-xs font-bold tracking-wider text-[#C81E2E] uppercase dark:text-[#F87171]">
+          03 / Paquetes y docs nativas
+        </span>
+        <h2 class="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
+          Elige tu ecosistema
+        </h2>
+        <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+          La documentación técnica vive donde ya programas: JSDoc, pkg.go.dev y XML docs en NuGet.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {
+          paquetes.map((pkg) => (
+            <div class="brutal-box flex flex-col justify-between gap-5 p-5">
+              <div>
+                <span class="inline-block border border-[#D4D4D8] bg-[#F7F7F5] px-2 py-0.5 font-mono text-[11px] font-bold uppercase dark:border-[#2E2E35] dark:bg-[#0B0B0C]">
+                  {pkg.lang}
+                </span>
+                <h3 class="mt-3 break-all font-mono text-sm font-black sm:text-base">
+                  {pkg.pkg}
+                </h3>
+                <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">{pkg.desc}</p>
+              </div>
+
+              <a
+                href={pkg.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="brutal-btn block bg-[#F7F7F5] px-4 py-2 text-center font-mono text-xs font-black uppercase text-[#111111] shadow-[2.5px_2.5px_0_0_rgba(17,17,17,0.75)] hover:border-[#C81E2E] hover:bg-[#C81E2E] hover:text-white hover:shadow-[1px_1px_0_0_rgba(17,17,17,0.75)] dark:bg-[#0B0B0C] dark:text-[#F3F3F1] dark:shadow-[2.5px_2.5px_0_0_#26262C] dark:hover:border-[#E5484D] dark:hover:bg-[#E5484D] dark:hover:text-[#0B0B0C]"
+              >
+                {pkg.cta} &nearr;
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="mt-12 border-t border-[#D4D4D8] bg-white dark:border-[#24242A] dark:bg-[#141416]">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-6 font-mono text-xs sm:flex-row sm:px-6">
+      <div class="text-neutral-600 dark:text-neutral-400">
+        <strong class="text-[#111111] dark:text-[#F3F3F1]">clutils</strong> · Licencia MIT · Hecho en Chile
+      </div>
+      <div class="flex flex-wrap justify-center gap-5 font-bold">
+        <a
+          href="https://github.com/urzuaf/clutils"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[#C81E2E] dark:hover:text-[#F87171]"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://www.npmjs.com/package/@urzuaf/clutils"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[#C81E2E] dark:hover:text-[#F87171]"
+        >
+          npm
+        </a>
+        <a
+          href="https://pkg.go.dev/github.com/urzuaf/clutils/packages/go"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[#C81E2E] dark:hover:text-[#F87171]"
+        >
+          pkg.go.dev
+        </a>
+        <a
+          href="https://www.nuget.org/packages/Clutils"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[#C81E2E] dark:hover:text-[#F87171]"
+        >
+          NuGet
+        </a>
+      </div>
+    </div>
+  </footer>
+</Layout>
