@@ -33,6 +33,10 @@ namespace Clutils
         public static string FormatUF(double amount, UfFormatOptions? options = null)
         {
             int decimals = options != null && options.Decimals > 0 ? options.Decimals : 2;
+            if (decimals > 100)
+            {
+                decimals = 100;
+            }
             string symbol = options != null && options.NoSymbol
                 ? string.Empty
                 : (string.IsNullOrEmpty(options?.Symbol) ? "UF" : options!.Symbol);

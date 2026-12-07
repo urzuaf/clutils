@@ -39,6 +39,9 @@ func FormatUF(amount float64, opts ...UFFormatOptions) string {
 		userOpt := opts[0]
 		if userOpt.Decimals > 0 {
 			decimals = userOpt.Decimals
+			if decimals > 100 {
+				decimals = 100
+			}
 		}
 		if userOpt.NoSymbol {
 			symbol = ""
