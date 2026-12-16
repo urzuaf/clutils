@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Release independiente para el paquete TypeScript / npm (@urzuaf/clutils)
+# Release independiente para el paquete TypeScript / npm (@urzuaf/clutils) vía Trusted Publishing
 # Uso:
-#   bash scripts/release/ts.sh 1.0.1
-#   bash scripts/release/ts.sh 1.0.1 --dry-run
+#   bash scripts/release/ts.sh 1.0.2
+#   bash scripts/release/ts.sh 1.0.2 --dry-run
 
 ROOT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 TS_DIR="$ROOT_DIR/packages/ts"
 
 if [ $# -lt 1 ]; then
   echo "Uso: bash scripts/release/ts.sh <version> [--dry-run]"
-  echo "Ejemplo: bash scripts/release/ts.sh 1.0.1"
+  echo "Ejemplo: bash scripts/release/ts.sh 1.0.2"
   exit 1
 fi
 
@@ -23,14 +23,14 @@ if [ "${2:-}" = "--dry-run" ]; then
 fi
 
 if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-  echo "❌ Versión inválida: '$RAW_VERSION'. Debe seguir formato SemVer X.Y.Z (ej. 1.0.1)."
+  echo "❌ Versión inválida: '$RAW_VERSION'. Debe seguir formato SemVer X.Y.Z (ej. 1.0.2)."
   exit 1
 fi
 
 TAG="packages/ts/v$VERSION"
 
 echo "=================================================="
-echo "  clutils [TS/npm] release: v$VERSION (dry-run: $DRY_RUN)"
+echo "  clutils [TS/npm] release: $TAG (dry-run: $DRY_RUN)"
 echo "=================================================="
 
 cd "$ROOT_DIR"
@@ -60,20 +60,6 @@ if git rev-parse "$TAG" >/dev/null 2>&1; then
   exit 1
 fi
 
-# Verificar sesión activa de npm ANTES de tocar commits/tags
-if [ "$DRY_RUN" = false ]; then
-  echo ""
-  echo "🔐 Verificando autenticación en npm..."
-  if NPM_USER="$(npm whoami 2>/dev/null)"; then
-    echo "✅ Autenticado en npm como: $NPM_USER"
-  else
-    echo "⚠️  No hay sesión activa en npm (o expiró). Iniciando 'npm login'..."
-    npm login
-    NPM_USER="$(npm whoami)"
-    echo "✅ Autenticado en npm como: $NPM_USER"
-  fi
-fi
-
 PKG_VERSION="$(node -p "require('$TS_DIR/package.json').version")"
 NEED_BUMP=false
 if [ "$PKG_VERSION" != "$VERSION" ]; then
@@ -90,16 +76,14 @@ echo "🧪 Validando paquete TypeScript (tsc + vitest + build)..."
 if [ "$DRY_RUN" = true ]; then
   echo ""
   echo "🔎 [dry-run] En un release real se ejecutaría:"
-  echo "   - npm whoami (o npm login si expiró)"
   if [ "$NEED_BUMP" = true ]; then
-    echo "   - cd packages/ts && npm version $VERSION --no-git-tag-version && npm run build"
+    echo "   - cd packages/ts && npm version $VERSION --no-git-tag-version"
     echo "   - git add packages/ts/package.json packages/ts/package-lock.json"
     echo "   - git commit -m \"chore(ts): release v$VERSION\""
     echo "   - git push origin main"
   fi
-  echo "   - cd packages/ts && npm publish --access public"
-  echo "   - git tag -a \"$TAG\" -m \"Release TypeScript package $TAG\""
-  echo "   - git push origin \"$TAG\""
+  echo "   - git tag -a \"$TAG\" -m \"Release TypeScript npm package $TAG\""
+  echo "   - git push origin \"$TAG\"  (dispara .github/workflows/publish-npm.yml vía OIDC + Provenance)"
   echo "✅ Dry-run [TS/npm] completado sin modificaciones."
   exit 0
 fi
@@ -109,29 +93,25 @@ echo "Acciones irreversibles:"
 if [ "$NEED_BUMP" = true ]; then
   echo "  • Actualizar packages/ts/package.json a $VERSION y hacer commit + push a main"
 fi
-echo "  • Publicar @urzuaf/clutils@$VERSION en npm"
-echo "  • Crear y pushear tag: $TAG"
+echo "  • Crear y pushear tag: $TAG (dispara publicación automática en npm vía OIDC + Provenance)"
 echo ""
-read -r -p "¿Continuar con el release npm v$VERSION? [y/N]: " CONFIRM
+read -r -p "¿Continuar con el release TypeScript v$VERSION? [y/N]: " CONFIRM
 if [[ ! "$CONFIRM" =~ ^[Yy]$ ]]; then
   echo "Abortado por el usuario."
   exit 0
 fi
 
 if [ "$NEED_BUMP" = true ]; then
-  (cd "$TS_DIR" && npm version "$VERSION" --no-git-tag-version && npm run build)
+  (cd "$TS_DIR" && npm version "$VERSION" --no-git-tag-version)
   git add packages/ts/package.json packages/ts/package-lock.json
   git commit -m "chore(ts): release v$VERSION"
   git push origin main
 fi
 
-echo ""
-echo "📦 Publicando @urzuaf/clutils@$VERSION en npm..."
-(cd "$TS_DIR" && npm publish --access public)
-
-git tag -a "$TAG" -m "Release TypeScript package $TAG"
+git tag -a "$TAG" -m "Release TypeScript npm package $TAG"
 git push origin "$TAG"
 
 echo ""
-echo "🚀 ¡Release TypeScript v$VERSION publicado en npm!"
-echo "   • npm: https://www.npmjs.com/package/@urzuaf/clutils"
+echo "🚀 ¡Tag $TAG subido! GitHub Actions publicará @urzuaf/clutils@$VERSION en npm con Provenance."
+echo "   • Actions: https://github.com/urzuaf/clutils/actions"
+echo "   • npm:     https://www.npmjs.com/package/@urzuaf/clutils"

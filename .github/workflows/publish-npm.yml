@@ -1,0 +1,42 @@
+name: Publish npm (TypeScript)
+
+on:
+  push:
+    tags:
+      - 'packages/ts/v*'
+  workflow_dispatch:
+
+jobs:
+  publish-npm:
+    name: Build, Test & Publish @urzuaf/clutils to npm
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'npm'
+          cache-dependency-path: packages/ts/package-lock.json
+
+      - name: Install dependencies
+        working-directory: packages/ts
+        run: npm ci
+
+      - name: Typecheck, Test & Build
+        working-directory: packages/ts
+        run: |
+          npx tsc --noEmit
+          npm test
+          npm run build
+
+      - name: Publish to npm (Trusted Publishing OIDC + Provenance)
+        working-directory: packages/ts
+        run: npm publish --provenance --access public
